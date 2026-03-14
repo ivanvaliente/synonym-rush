@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Synonym Rush</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="kicker">Fast vocabulary challenge</p>
+        <h1>Synonym Rush</h1>
+        <p class="intro">Spot the four true matches before the clock empties.</p>
+      </div>
+      <button id="settings-toggle" class="icon-button" type="button" aria-expanded="false" aria-controls="settings-panel">
+        <span aria-hidden="true">[ ]</span>
+        <span>Settings</span>
+      </button>
+    </header>
+
+    <section id="settings-panel" class="settings-panel" aria-label="Game settings" hidden>
+      <label class="setting-row">
+        <span>Sound</span>
+        <input id="sound-toggle" type="checkbox" checked>
+      </label>
+      <label class="setting-row">
+        <span>Colorblind palette</span>
+        <input id="colorblind-toggle" type="checkbox">
+      </label>
+      <label class="setting-row">
+        <span>Text size</span>
+        <select id="text-size-select">
+          <option value="regular">Regular</option>
+          <option value="large">Large</option>
+          <option value="xlarge">Extra Large</option>
+        </select>
+      </label>
+    </section>
+
+    <section class="hero-card" aria-label="Round overview">
+      <div class="target-panel">
+        <span class="panel-label">Target word</span>
+        <h2 id="target-word" class="target-word">Loading...</h2>
+        <p class="target-hint">Find 4 synonyms in the grid below.</p>
+      </div>
+      <div class="timer-panel">
+        <div class="timer-meta">
+          <div class="timer-chip">
+            <span class="panel-label">Time left</span>
+            <strong id="timer-text" class="timer-text">60s</strong>
+            <span id="timer-penalty" class="timer-penalty" aria-hidden="true">-5s</span>
+          </div>
+          <div class="progress-chip">
+            <span class="panel-label">Correct picks</span>
+            <strong id="progress">0 / 4</strong>
+          </div>
+        </div>
+        <div class="timer-track" aria-hidden="true">
+          <div id="timer-bar" class="timer-bar"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="board-card" aria-labelledby="pool-title">
+      <div class="board-header">
+        <div>
+          <h3 id="pool-title">Choose the matching words</h3>
+          <p id="message" class="message" aria-live="polite">The round starts immediately. Trust your instincts.</p>
+        </div>
+        <button id="restart-button" class="primary-button" type="button">New Round</button>
+      </div>
+
+      <div id="word-pool" class="word-pool" role="list" aria-label="Selectable words"></div>
+    </section>
+
+    <section class="scoreboard" aria-label="Scoreboard">
+      <article class="score-card">
+        <span class="panel-label">Current score</span>
+        <strong id="current-score">0</strong>
+      </article>
+      <article class="score-card">
+        <span class="panel-label">High score</span>
+        <strong id="high-score">0</strong>
+      </article>
+      <article class="score-card">
+        <span class="panel-label">Round streak</span>
+        <strong id="streak-count">0</strong>
+      </article>
+    </section>
+  </main>
+
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <section id="overlay" class="overlay" hidden>
+    <div class="overlay-panel" role="dialog" aria-modal="true" aria-labelledby="overlay-title">
+      <h2 id="overlay-title">Round complete</h2>
+      <p id="overlay-copy">Nice work.</p>
+      <dl class="overlay-stats">
+        <div>
+          <dt>Time remaining</dt>
+          <dd id="overlay-time">0s</dd>
+        </div>
+        <div>
+          <dt>Round score</dt>
+          <dd id="overlay-score">0</dd>
+        </div>
+      </dl>
+      <div class="definition-card">
+        <span class="panel-label">Definition</span>
+        <p id="overlay-definition" class="overlay-definition">A short meaning will appear here.</p>
+      </div>
+      <button id="overlay-button" class="primary-button" type="button">Play again</button>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
