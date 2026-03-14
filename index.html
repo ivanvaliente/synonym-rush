@@ -14,29 +14,21 @@
         <h1>Synonym Rush</h1>
         <p class="intro">Spot the four true matches before the clock empties.</p>
       </div>
-      <button id="settings-toggle" class="icon-button" type="button" aria-expanded="false" aria-controls="settings-panel">
-        <span aria-hidden="true">[ ]</span>
-        <span>Settings</span>
-      </button>
     </header>
 
-    <section id="settings-panel" class="settings-panel" aria-label="Game settings" hidden>
-      <label class="setting-row">
-        <span>Sound</span>
-        <input id="sound-toggle" type="checkbox" checked>
-      </label>
-      <label class="setting-row">
-        <span>Colorblind palette</span>
-        <input id="colorblind-toggle" type="checkbox">
-      </label>
-      <label class="setting-row">
-        <span>Text size</span>
-        <select id="text-size-select">
-          <option value="regular">Regular</option>
-          <option value="large">Large</option>
-          <option value="xlarge">Extra Large</option>
-        </select>
-      </label>
+    <section class="scoreboard scoreboard-top" aria-label="Scoreboard">
+      <article class="score-card">
+        <span class="panel-label">Current score</span>
+        <strong id="current-score">0</strong>
+      </article>
+      <article class="score-card">
+        <span class="panel-label">High score</span>
+        <strong id="high-score">0</strong>
+      </article>
+      <article class="score-card">
+        <span class="panel-label">Round streak</span>
+        <strong id="streak-count">0</strong>
+      </article>
     </section>
 
     <section class="hero-card" aria-label="Round overview">
@@ -75,20 +67,6 @@
       <div id="word-pool" class="word-pool" role="list" aria-label="Selectable words"></div>
     </section>
 
-    <section class="scoreboard" aria-label="Scoreboard">
-      <article class="score-card">
-        <span class="panel-label">Current score</span>
-        <strong id="current-score">0</strong>
-      </article>
-      <article class="score-card">
-        <span class="panel-label">High score</span>
-        <strong id="high-score">0</strong>
-      </article>
-      <article class="score-card">
-        <span class="panel-label">Round streak</span>
-        <strong id="streak-count">0</strong>
-      </article>
-    </section>
   </main>
 
   <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>

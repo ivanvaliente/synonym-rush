@@ -35,6 +35,78 @@ const WORD_BANK = [
     synonyms: ["small", "miniature", "petite", "minute"],
     distractors: ["gigantic", "broad", "thick", "massive", "lengthy", "wide", "towering", "bulky", "spacious", "grand", "oversized", "stout", "giant", "hefty", "expansive", "huge"],
   },
+  {
+    target: "bright",
+    definition: "Giving off much light or showing intelligence and liveliness.",
+    synonyms: ["radiant", "vivid", "brilliant", "luminous"],
+    distractors: ["dim", "muddy", "gloomy", "dull", "flat", "shadowy", "plain", "faded", "murky", "sleepy", "quiet", "stiff", "heavy", "rough", "hazy", "somber"],
+  },
+  {
+    target: "strong",
+    definition: "Having great physical power, intensity, or firmness.",
+    synonyms: ["powerful", "sturdy", "solid", "robust"],
+    distractors: ["weak", "fragile", "frail", "feeble", "delicate", "thin", "soft", "loose", "gentle", "tired", "brittle", "shaky", "timid", "mild", "light", "wobbly"],
+  },
+  {
+    target: "kind",
+    definition: "Showing friendliness, generosity, and consideration.",
+    synonyms: ["caring", "gentle", "thoughtful", "compassionate"],
+    distractors: ["cruel", "harsh", "mean", "cold", "stern", "rude", "selfish", "angry", "sharp", "blunt", "wild", "careless", "loud", "restless", "distant", "grim"],
+  },
+  {
+    target: "funny",
+    definition: "Causing laughter or amusement.",
+    synonyms: ["humorous", "comical", "witty", "amusing"],
+    distractors: ["serious", "grim", "solemn", "boring", "plain", "silent", "awkward", "dull", "tense", "formal", "sad", "strict", "heavy", "gloomy", "sharp", "flat"],
+  },
+  {
+    target: "clean",
+    definition: "Free from dirt, marks, or unwanted matter.",
+    synonyms: ["spotless", "tidy", "neat", "pure"],
+    distractors: ["dirty", "messy", "muddy", "stained", "cluttered", "dusty", "grimy", "untidy", "rough", "cloudy", "sticky", "dull", "worn", "noisy", "crooked", "faded"],
+  },
+  {
+    target: "quiet",
+    definition: "Making very little noise or activity.",
+    synonyms: ["silent", "still", "hushed", "peaceful"],
+    distractors: ["loud", "noisy", "rowdy", "booming", "wild", "bright", "frantic", "busy", "sharp", "restless", "stormy", "harsh", "rapid", "bold", "tense", "fierce"],
+  },
+  {
+    target: "cold",
+    definition: "Having a low temperature or lacking warmth.",
+    synonyms: ["chilly", "cool", "icy", "frigid"],
+    distractors: ["hot", "warm", "heated", "boiling", "mild", "sunny", "dry", "gentle", "bright", "fresh", "cozy", "humid", "calm", "soft", "glowing", "blazing"],
+  },
+  {
+    target: "easy",
+    definition: "Achieved without great effort or difficulty.",
+    synonyms: ["simple", "effortless", "smooth", "straightforward"],
+    distractors: ["hard", "complex", "tough", "tricky", "confusing", "steep", "rough", "heavy", "strict", "slow", "messy", "dense", "harsh", "rigid", "wild", "awkward"],
+  },
+  {
+    target: "rich",
+    definition: "Having a great deal of money, resources, or fullness.",
+    synonyms: ["wealthy", "prosperous", "affluent", "well-off"],
+    distractors: ["poor", "broke", "needy", "plain", "thin", "empty", "weak", "bare", "humble", "small", "simple", "lean", "cheap", "dry", "flat", "stale"],
+  },
+  {
+    target: "safe",
+    definition: "Protected from danger, harm, or risk.",
+    synonyms: ["secure", "protected", "guarded", "sheltered"],
+    distractors: ["risky", "unsafe", "dangerous", "wild", "open", "fragile", "exposed", "loose", "reckless", "shaky", "harsh", "stormy", "tense", "bold", "rough", "fierce"],
+  },
+  {
+    target: "old",
+    definition: "Having existed for a long time or no longer young.",
+    synonyms: ["ancient", "aged", "elderly", "vintage"],
+    distractors: ["new", "modern", "fresh", "young", "recent", "current", "bright", "rapid", "tiny", "plain", "clean", "quick", "shiny", "crisp", "early", "bold"],
+  },
+  {
+    target: "soft",
+    definition: "Easy to press, bend, or shape and not harsh in quality.",
+    synonyms: ["gentle", "smooth", "tender", "cushiony"],
+    distractors: ["hard", "rough", "sharp", "stiff", "rigid", "harsh", "solid", "loud", "coarse", "brittle", "stern", "brisk", "heavy", "wild", "tough", "spiky"],
+  },
 ];
 
 const ROUND_TIME = 60;
@@ -44,7 +116,6 @@ const WRONG_PENALTY_SECONDS = 5;
 const WRONG_PENALTY_POINTS = 15;
 const STORAGE_KEYS = {
   highScore: "synonym-sprint-high-score",
-  settings: "synonym-sprint-settings",
 };
 
 const elements = {
@@ -66,11 +137,6 @@ const elements = {
   overlayScore: document.getElementById("overlay-score"),
   overlayDefinition: document.getElementById("overlay-definition"),
   overlayButton: document.getElementById("overlay-button"),
-  settingsToggle: document.getElementById("settings-toggle"),
-  settingsPanel: document.getElementById("settings-panel"),
-  soundToggle: document.getElementById("sound-toggle"),
-  colorblindToggle: document.getElementById("colorblind-toggle"),
-  textSizeSelect: document.getElementById("text-size-select"),
   timerChip: document.querySelector(".timer-chip"),
   confettiCanvas: document.getElementById("confetti-canvas"),
 };
@@ -85,24 +151,10 @@ const state = {
   currentScore: 0,
   highScore: Number(localStorage.getItem(STORAGE_KEYS.highScore) || 0),
   streak: 0,
-  settings: loadSettings(),
   audioContext: null,
   confettiPieces: [],
   confettiFrame: null,
 };
-
-function loadSettings() {
-  const defaults = { sound: true, colorblind: false, textSize: "regular" };
-  try {
-    return { ...defaults, ...JSON.parse(localStorage.getItem(STORAGE_KEYS.settings) || "{}") };
-  } catch {
-    return defaults;
-  }
-}
-
-function saveSettings() {
-  localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(state.settings));
-}
 
 function shuffle(items) {
   const copy = [...items];
@@ -169,10 +221,6 @@ function stopTimer() {
 }
 
 function playTone(type) {
-  if (!state.settings.sound) {
-    return;
-  }
-
   if (!state.audioContext) {
     const AudioContextRef = window.AudioContext || window.webkitAudioContext;
     state.audioContext = AudioContextRef ? new AudioContextRef() : null;
@@ -403,16 +451,15 @@ function renderWordPool(words) {
   });
 }
 
-function applySettings() {
-  document.body.classList.toggle("colorblind", state.settings.colorblind);
-  document.body.classList.toggle("text-large", state.settings.textSize === "large");
-  document.body.classList.toggle("text-xlarge", state.settings.textSize === "xlarge");
-  elements.soundToggle.checked = state.settings.sound;
-  elements.colorblindToggle.checked = state.settings.colorblind;
-  elements.textSizeSelect.value = state.settings.textSize;
+function scrollToTop() {
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-function startRound() {
+function startRound(options = {}) {
+  if (options.scrollToTop) {
+    scrollToTop();
+  }
+
   hideOverlay();
   stopTimer();
   state.currentRound = chooseRound(state.currentRound?.target);
@@ -433,30 +480,10 @@ function startRound() {
 function bindEvents() {
   elements.wordPool.addEventListener("click", handleWordClick);
   elements.restartButton.addEventListener("click", startRound);
-  elements.overlayButton.addEventListener("click", startRound);
-  elements.settingsToggle.addEventListener("click", () => {
-    const isHidden = elements.settingsPanel.hidden;
-    elements.settingsPanel.hidden = !isHidden;
-    elements.settingsToggle.setAttribute("aria-expanded", String(isHidden));
-  });
-  elements.soundToggle.addEventListener("change", (event) => {
-    state.settings.sound = event.target.checked;
-    saveSettings();
-  });
-  elements.colorblindToggle.addEventListener("change", (event) => {
-    state.settings.colorblind = event.target.checked;
-    applySettings();
-    saveSettings();
-  });
-  elements.textSizeSelect.addEventListener("change", (event) => {
-    state.settings.textSize = event.target.value;
-    applySettings();
-    saveSettings();
-  });
+  elements.overlayButton.addEventListener("click", () => startRound({ scrollToTop: true }));
   window.addEventListener("resize", resizeConfettiCanvas);
 }
 
-applySettings();
 updateScoreboard();
 bindEvents();
 resizeConfettiCanvas();
